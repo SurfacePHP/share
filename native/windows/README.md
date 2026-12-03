@@ -1,0 +1,1 @@
+Windows share is not implemented. The Windows share UI uses DataTransferManager desktop HWND interop, and must run on the host UI thread with a DataRequested handler kept alive for the asynchronous share session. The synchronous plugin ABI does not currently provide that lifecycle.
