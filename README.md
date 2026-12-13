@@ -1,16 +1,37 @@
-# SurfacePHP Share
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Share" width="100%"></a>
+</p>
 
-MIT-licensed, optional Android text and file sharing plugin.
+<p align="center"><strong>Send text or private files to another app through the system share sheet.</strong></p>
+
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/Share.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
 
 ```sh
 composer require surfacephp/share
 ```
 
+Rebuild your app. [Platform support](https://github.com/SurfacePHP/surface/blob/main/docs/plugin-platforms.md)
+
+## Usage
+
+From a Share button, let the user choose where to send a link:
+
 ```php
 use Surface\Share\Share;
 
-$request = Share::text('Hello from SurfacePHP!');
+$share = Share::text('https://github.com/SurfacePHP/surface');
 ```
+
+<details>
+<summary>API notes and limitations</summary>
 
 Invoke from a Share button or other explicit user action. The method opens
 Android's system chooser with an `ACTION_SEND` intent for `text/plain`. It
@@ -22,3 +43,5 @@ was launched; it does not indicate whether the user shared or canceled.
 Android app's files or cache directory. The chooser grants temporary read
 access to the selected recipient. Keep files available until the recipient
 has finished reading them. Android API 33+ requires no storage permission.
+
+</details>
