@@ -5,6 +5,10 @@
 <p align="center"><strong>Send text or private files to another app through the system share sheet.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/share"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/share?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/Share.php">PHP API</a> ·
