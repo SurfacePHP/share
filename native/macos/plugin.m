@@ -16,23 +16,17 @@ static NSSharingServicePicker *activePicker;
 @end
 
 static NSDictionary *dispatch(NSString *operation, NSDictionary *payload) {
-    if (!NSThread.isMainThread) return failure(@"Sharing requires the app main thread.");
-    if ([operation isEqualToString:@"poll"]) return poll_request(payload);
-    if (![operation isEqualToString:@"text"]) return failure(@"Unknown share operation.");
-    NSString *value = text(payload, @"text");
-    NSView *view = NSApp.keyWindow.contentView;
-    if (!value || !view) return failure(@"Sharing requires text and an active window.");
-    if (activePicker) return failure(@"A sharing picker is already open.");
-    NSSharingServicePicker *picker = [[NSSharingServicePicker alloc] initWithItems:@[value]];
-    static SurfaceShareDelegate *delegate;
-    if (!delegate) delegate = [[SurfaceShareDelegate alloc] init];
-    picker.delegate = delegate;
-    NSString *token = begin_request();
-    if (!token) return failure(@"Too many uncollected sharing requests.");
-    activePicker = picker;
-    // Menu tracking can enter a nested AppKit event loop. Present only after
-    // the PHP call has returned to the host event loop.
-    dispatch_async(dispatch_get_main_queue(), ^{
+    return submit(operation, payload, ^(NSString *token) {
+        if (![operation isEqual:@"text"]) { finish_request(token, failure(@"Unknown share operation.")); return; }
+        NSString *value = text(payload, @"text");
+        NSView *view = NSApp.keyWindow.contentView;
+        if (!value || !view) { finish_request(token, failure(@"Sharing requires text and an active window.")); return; }
+        if (activePicker) { finish_request(token, failure(@"A sharing picker is already open.")); return; }
+        NSSharingServicePicker *picker = [[NSSharingServicePicker alloc] initWithItems:@[value]];
+        static SurfaceShareDelegate *delegate;
+        if (!delegate) delegate = [[SurfaceShareDelegate alloc] init];
+        picker.delegate = delegate;
+        activePicker = picker;
         @try {
             if (!view.window || view.window != NSApp.keyWindow) {
                 activePicker = nil;
@@ -46,5 +40,4 @@ static NSDictionary *dispatch(NSString *operation, NSDictionary *payload) {
             finish_request(token, failure(@"Cannot present sharing picker."));
         }
     });
-    return success(@{@"request": token});
 }
