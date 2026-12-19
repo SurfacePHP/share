@@ -1,3 +1,3 @@
-# Linux share
+Linux opens the default email composer via xdg-email with text or attachments. Windows opens a mailto draft for text or a Simple MAPI dialog for attachments (requires a compatible mail client). The user chooses the recipient and confirms sending. No delivery receipt.
 
-Unsupported: Linux has no portable desktop text share-sheet API. The operation rejects rather than opening an unrelated application or copying text to the clipboard.
+Build with `cargo build --release --manifest-path native/linux/Cargo.toml`. Install the library in the SDK plugin cache for this target.

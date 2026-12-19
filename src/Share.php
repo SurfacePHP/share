@@ -16,7 +16,8 @@ final class Share
             throw new \InvalidArgumentException('Expected 1 to 32 file paths.');
         }
         foreach ($paths as $path) {
-            if (!is_string($path) || !str_starts_with($path, '/') || str_contains($path, "\0")) {
+            if (!is_string($path) || str_contains($path, "\0") ||
+                !(PHP_OS_FAMILY === 'Windows' ? preg_match('~^[A-Za-z]:[\\\\/]~', $path) : str_starts_with($path, '/'))) {
                 throw new \InvalidArgumentException('Expected an absolute file path.');
             }
         }

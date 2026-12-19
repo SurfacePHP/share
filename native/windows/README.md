@@ -1,1 +1,3 @@
-Windows share is not implemented. The Windows share UI uses DataTransferManager desktop HWND interop, and must run on the host UI thread with a DataRequested handler kept alive for the asynchronous share session. The synchronous plugin ABI does not currently provide that lifecycle.
+Linux opens the default email composer via xdg-email with text or attachments. Windows opens a mailto draft for text or a Simple MAPI dialog for attachments (requires a compatible mail client). The user chooses the recipient and confirms sending. No delivery receipt.
+
+Build with `cargo build --release --manifest-path native/windows/Cargo.toml`. Install the library in the SDK plugin cache for this target.
