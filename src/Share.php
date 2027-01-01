@@ -12,6 +12,12 @@ final class Share
     /** @param non-empty-list<string> $paths App-private files on Android. */
     public static function files(array $paths): NativeRequest
     {
+        self::validateFiles($paths);
+        return Native::request('share', 'files', compact('paths'));
+    }
+
+    private static function validateFiles(array $paths): void
+    {
         if (!array_is_list($paths) || $paths === [] || count($paths) > 32) {
             throw new \InvalidArgumentException('Expected 1 to 32 file paths.');
         }
@@ -21,11 +27,26 @@ final class Share
                 throw new \InvalidArgumentException('Expected an absolute file path.');
             }
         }
-        return Native::request('share', 'files', compact('paths'));
     }
 
     public static function text(string $text): NativeRequest
     {
         return Native::request('share', 'text', ['text' => $text]);
+    }
+
+    /** Resolve to the selected sharing target identifier, or null when dismissed. */
+    public static function chooseText(string $text): NativeRequest
+    {
+        if (trim($text) === '' || str_contains($text, "\0") || strlen($text) > 16384) {
+            throw new \InvalidArgumentException('Expected a nonempty message of at most 16 KiB.');
+        }
+        return Native::request('share', 'chooseText', compact('text'));
+    }
+
+    /** @param non-empty-list<string> $paths As in files(), with chooser completion. */
+    public static function chooseFiles(array $paths): NativeRequest
+    {
+        self::validateFiles($paths);
+        return Native::request('share', 'chooseFiles', compact('paths'));
     }
 }

@@ -60,6 +60,9 @@ fn dispatch(op: &str, p: &Value) -> Reply {
 type Outcome<T = Value> = Result<T, Box<dyn std::error::Error>>;
 
 fn perform(op: &str, p: &Value) -> Outcome {
+    if matches!(op, "chooseText" | "chooseFiles") {
+        return Err("The desktop mail composer does not report a selected share target".into());
+    }
     #[cfg(target_os = "linux")]
     {
         let mut cmd = std::process::Command::new("xdg-email");
